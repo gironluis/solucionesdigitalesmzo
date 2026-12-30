@@ -274,6 +274,35 @@
       align-items: center
     }
 
+    .contador-visitas {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      background: rgba(6, 182, 212, 0.12);
+      color: #a5f3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .contador-visitas .contador-icono {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .contador-visitas strong {
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contador-visitas .contador-sep {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
     @media (max-width:520px) {
       header {
         flex-direction: column;
@@ -684,6 +713,12 @@
                 modificadas. Lee las condiciones y requisitos del sistema antes de instalar.</span>
             </div>
             <div class="meta">
+              <div class="contador-visitas" title="Visitas al sitio">
+                <span class="contador-icono" aria-hidden="true">👁️</span>
+                <span>Visitas: <strong id="visitas-total">—</strong></span>
+                <span class="contador-sep" aria-hidden="true">·</span>
+                <span>Hoy: <strong id="visitas-hoy">—</strong></span>
+              </div>
               <span class="small">Página Desarrollada por Luis Giron Plazola by Soluciones digitales 2026</span>
             </div>
           </div>
@@ -865,6 +900,42 @@
       document.querySelectorAll('[data-robot-pregunta]').forEach(btn => {
         btn.addEventListener('click', () => responder(btn.dataset.robotPregunta));
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const API = 'https://abacus.jasoncameron.dev';
+      const NS = 'solucionesdigitalesmzo-mzo';
+      const totalEl = document.getElementById('visitas-total');
+      const hoyEl = document.getElementById('visitas-hoy');
+      if (!totalEl || !hoyEl) return;
+
+      function fechaLocal() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function contar(clave) {
+        return fetch(API + '/hit/' + NS + '/' + clave)
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(data => data.value);
+      }
+
+      function mostrar(el, valor) {
+        el.textContent = Number(valor).toLocaleString('es-MX');
+      }
+
+      Promise.allSettled([contar('visitas'), contar('visitas-' + fechaLocal())])
+        .then(resultados => {
+          const total = resultados[0];
+          const hoy = resultados[1];
+          if (total.status === 'fulfilled') mostrar(totalEl, total.value);
+          if (hoy.status === 'fulfilled') mostrar(hoyEl, hoy.value);
+        });
     })();
   </script>
 
