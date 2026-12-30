@@ -41,10 +41,10 @@
     .menu-navegacion {
       position: fixed;
       top: 0;
-      width: 130%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
       padding: 15px 50px;
       width: 100%;
       background: rgba(0, 0, 0, 0.6);
@@ -294,24 +294,35 @@
 
     /* --- ESTO SOLO AFECTA AL BANNER DEL MENÚ --- */
     .ticker-wrap-menu {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       overflow: hidden;
       background: #000;
       /* Fondo negro */
       height: 30px;
+      display: flex;
+      align-items: center;
     }
 
     /* El motor del movimiento */
     .ticker {
-      display: inline-flex !important;
-      width: max-content !important;
-      animation: desplazar-banner 06s linear infinite !important;
-      animation: desplazar-banner 12s linear infinite !important;
+      display: flex;
+      width: max-content;
+      flex: 0 0 auto;
+      will-change: transform;
+      backface-visibility: hidden;
+      animation: desplazar-banner 20s linear infinite;
+    }
+
+    .ticker__grupo {
+      display: flex;
+      flex-shrink: 0;
     }
 
     /* El estilo de las letras */
     .ticker__item {
       display: inline-block;
+      flex: 0 0 auto;
       padding: 0 50px;
       color: #00d4ff;
       /* Azul neón */
@@ -324,11 +335,11 @@
     /* Las instrucciones del movimiento (Keyframes) */
     @keyframes desplazar-banner {
       0% {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
       }
 
       100% {
-        transform: translateX(-50%);
+        transform: translate3d(-50%, 0, 0);
       }
     }
 
@@ -572,20 +583,24 @@
   <nav class="menu-navegacion">
     <div class="logo" aria-hidden="true">LAGP</div>
 
-    <div class="ticker-wrap-menu">
+    <div class="ticker-wrap-menu" aria-hidden="true">
       <div class="ticker">
-        <div class="ticker__item">🚢 Aduana: Operación Normal</div>
-        <div class="ticker__item">💵 USD/MXN: $18.45</div>
-        <div class="ticker__item">📦 Logística: Despejado</div>
-        <div class="ticker__item">🚢 Aduana: Operación Normal</div>
-        <div class="ticker__item">💵 USD/MXN: $18.45</div>
-      </div>
-      <div class="ticker">
-        <div class="ticker__item">🚢 Aduana: Operación Normal</div>
-        <div class="ticker__item">💵 USD/MXN: $18.45</div>
-        <div class="ticker__item">📦 Logística: Despejado</div>
-        <div class="ticker__item">🚢 Aduana: Operación Normal</div>
-        <div class="ticker__item">💵 USD/MXN: $18.45</div>
+        <div class="ticker__grupo">
+          <div class="ticker__item">🚢 Aduana: Operación Normal</div>
+          <div class="ticker__item">💵 USD/MXN: $18.45</div>
+          <div class="ticker__item">📦 Logística: Despejado</div>
+          <div class="ticker__item">🚢 Aduana: Operación Normal</div>
+          <div class="ticker__item">💵 USD/MXN: $18.45</div>
+          <div class="ticker__item">📦 Logística: Despejado</div>
+        </div>
+        <div class="ticker__grupo">
+          <div class="ticker__item">🚢 Aduana: Operación Normal</div>
+          <div class="ticker__item">💵 USD/MXN: $18.45</div>
+          <div class="ticker__item">📦 Logística: Despejado</div>
+          <div class="ticker__item">🚢 Aduana: Operación Normal</div>
+          <div class="ticker__item">💵 USD/MXN: $18.45</div>
+          <div class="ticker__item">📦 Logística: Despejado</div>
+        </div>
       </div>
     </div>
     <ul class="enlaces">
