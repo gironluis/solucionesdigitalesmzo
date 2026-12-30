@@ -331,6 +331,224 @@
         transform: translateX(-50%);
       }
     }
+
+    /* --- ASISTENTE ROBOT --- */
+    #robot-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1100;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    #robot-burbuja {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, #06b6d4, #7c3aed);
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #robot-burbuja:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 28px rgba(6, 182, 212, 0.45);
+    }
+
+    #robot-burbuja::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #071029;
+    }
+
+    #robot-panel {
+      position: absolute;
+      right: 0;
+      bottom: 76px;
+      width: 340px;
+      max-width: calc(100vw - 40px);
+      height: 460px;
+      max-height: calc(100vh - 140px);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      color: #e2e8f0;
+    }
+
+    #robot-panel.abierto {
+      display: flex;
+    }
+
+    .robot-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.25), rgba(124, 58, 237, 0.25));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .robot-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex: 0 0 auto;
+    }
+
+    .robot-titulo {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .robot-titulo strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .robot-titulo span {
+      font-size: 0.72rem;
+      color: #86efac;
+    }
+
+    #robot-cerrar {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    #robot-cerrar:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    #robot-mensajes {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .robot-msg {
+      max-width: 85%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      white-space: pre-line;
+      word-wrap: break-word;
+    }
+
+    .robot-msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom-left-radius: 4px;
+    }
+
+    .robot-msg.usuario {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #0891b2, #6d28d9);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .robot-rapidas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+
+    .robot-rapidas button {
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #a5f3fc;
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .robot-rapidas button:hover {
+      background: rgba(6, 182, 212, 0.3);
+    }
+
+    .robot-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    #robot-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    #robot-input::placeholder {
+      color: #94a3b8;
+    }
+
+    #robot-input:focus {
+      border-color: #06b6d4;
+    }
+
+    #robot-enviar {
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      background: linear-gradient(135deg, #06b6d4, #7c3aed);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #robot-enviar:hover {
+      filter: brightness(1.1);
+    }
   </style>
 
 </head>
@@ -480,6 +698,159 @@
     //   })
     //   .catch(error => console.error('Híjole, no pude leer el JSON:', error));
 
+  </script>
+
+  <!-- Asistente Robot -->
+  <div id="robot-widget">
+    <div id="robot-panel" role="dialog" aria-label="Asistente virtual" aria-modal="false">
+      <div class="robot-header">
+        <div class="robot-avatar" aria-hidden="true">🤖</div>
+        <div class="robot-titulo">
+          <strong>Asistente Digital</strong>
+          <span>● En línea</span>
+        </div>
+        <button id="robot-cerrar" type="button" aria-label="Cerrar asistente">✕</button>
+      </div>
+      <div id="robot-mensajes" aria-live="polite"></div>
+      <div class="robot-rapidas">
+        <button type="button" data-robot-pregunta="¿Qué herramientas tienen?">Herramientas</button>
+        <button type="button" data-robot-pregunta="Quiero soporte remoto">Soporte remoto</button>
+        <button type="button" data-robot-pregunta="Servicios">Servicios</button>
+        <button type="button" data-robot-pregunta="Contacto">Contacto</button>
+      </div>
+      <form class="robot-form" id="robot-form" autocomplete="off">
+        <input id="robot-input" type="text" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta" />
+        <button id="robot-enviar" type="submit">Enviar</button>
+      </form>
+    </div>
+    <button id="robot-burbuja" type="button" aria-label="Abrir asistente virtual" title="¿Necesitas ayuda?">🤖</button>
+  </div>
+
+  <script>
+    (function () {
+      const widget = document.getElementById('robot-widget');
+      const panel = document.getElementById('robot-panel');
+      const burbuja = document.getElementById('robot-burbuja');
+      const cerrar = document.getElementById('robot-cerrar');
+      const mensajes = document.getElementById('robot-mensajes');
+      const form = document.getElementById('robot-form');
+      const input = document.getElementById('robot-input');
+      const WHATSAPP = 'https://wa.me/5213141166919?text=Hola%20,%20me%20gustaría%20obtener%20más%20información%20sobre%20sus%20servicios';
+
+      const respuestas = [
+        {
+          claves: ['hola', 'buenas', 'buenos', 'ayuda', 'hey', 'saludos'],
+          respuesta: '¡Hola! 👋 Soy tu asistente virtual. Puedo ayudarte a encontrar herramientas de soporte remoto, conocer los servicios o ponerte en contacto por WhatsApp. ¿Qué necesitas?'
+        },
+        {
+          claves: ['teamviewer'],
+          respuesta: 'TeamViewer sirve para control remoto, soporte y reuniones en línea. Está en la sección Herramientas y su descarga es desde el sitio oficial: https://www.teamviewer.com/en-us/download/windows/'
+        },
+        {
+          claves: ['anydesk'],
+          respuesta: 'AnyDesk es un cliente de acceso remoto ligero y rápido, ideal para soporte técnico. Descárgalo desde: https://anydesk.com/en/downloads/windows'
+        },
+        {
+          claves: ['rustdesk'],
+          respuesta: 'RustDesk es una alternativa open-source a TeamViewer/AnyDesk, con opción de servidor propio. Disponible en: https://rustdesk.com/'
+        },
+        {
+          claves: ['herramienta', 'descargar', 'descarga', 'software', 'programa', 'remoto'],
+          respuesta: 'Tenemos 3 herramientas de soporte remoto:\n• TeamViewer — control remoto y reuniones\n• AnyDesk — acceso remoto ligero\n• RustDesk — open-source con opción de autoalojamiento\nRevisa la sección "Herramientas" y descarga siempre desde los enlaces oficiales.'
+        },
+        {
+          claves: ['servicio', 'desarrollo', 'software a medida', 'base', 'datos', 'firebird'],
+          respuesta: 'Ofrecemos:\n• Desarrollo de Software a medida\n• Bases de Datos: optimización y limpieza de Firebird\nPuedes contactarnos por WhatsApp para más información.'
+        },
+        {
+          claves: ['contacto', 'whatsapp', 'llamar', 'telefono', 'teléfono', 'correo', 'cotiza', 'precio', 'presupuesto'],
+          respuesta: 'Puedes contactarnos directamente por WhatsApp aquí: ' + WHATSAPP
+        },
+        {
+          claves: ['gracias', 'perfecto', 'excelente', 'ok', 'listo'],
+          respuesta: '¡Con gusto! 😊 Si tienes otra duda, aquí estoy.'
+        },
+        {
+          claves: ['adios', 'adiós', 'bye', 'hasta luego'],
+          respuesta: '¡Hasta luego! 👋 Que tengas un excelente día.'
+        }
+      ];
+
+      function agregarMensaje(texto, tipo) {
+        const div = document.createElement('div');
+        div.className = 'robot-msg ' + tipo;
+        if (tipo === 'bot' && /https?:\/\//.test(texto)) {
+          const partes = texto.split(/(https?:\/\/[^\s]+)/g);
+          partes.forEach(parte => {
+            if (/^https?:\/\//.test(parte)) {
+              const a = document.createElement('a');
+              a.href = parte;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = parte;
+              a.style.color = '#67e8f9';
+              div.appendChild(a);
+            } else {
+              div.appendChild(document.createTextNode(parte));
+            }
+          });
+        } else {
+          div.textContent = texto;
+        }
+        mensajes.appendChild(div);
+        mensajes.scrollTop = mensajes.scrollHeight;
+      }
+
+      function obtenerRespuesta(texto) {
+        const normalizado = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        for (const item of respuestas) {
+          if (item.claves.some(clave => normalizado.includes(clave.normalize('NFD').replace(/[\u0300-\u036f]/g, '')))) {
+            return item.respuesta;
+          }
+        }
+        return 'No estoy seguro de eso 🤔, pero puedo ayudarte con:\n• Herramientas de soporte remoto (TeamViewer, AnyDesk, RustDesk)\n• Servicios (Desarrollo de Software, Bases de Datos)\n• Contacto por WhatsApp\n¿Sobre cuál te gustaría saber?';
+      }
+
+      function responder(texto) {
+        agregarMensaje(texto, 'usuario');
+        setTimeout(() => agregarMensaje(obtenerRespuesta(texto), 'bot'), 350);
+      }
+
+      let iniciado = false;
+      function abrirPanel() {
+        panel.classList.add('abierto');
+        burbuja.setAttribute('aria-label', 'Cerrar asistente virtual');
+        if (!iniciado) {
+          iniciado = true;
+          agregarMensaje('¡Hola! 🤖 Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?', 'bot');
+          agregarMensaje('Puedes preguntarme por herramientas, servicios o contacto, o usar los botones de abajo.', 'bot');
+        }
+        input.focus();
+      }
+
+      function cerrarPanel() {
+        panel.classList.remove('abierto');
+        burbuja.setAttribute('aria-label', 'Abrir asistente virtual');
+      }
+
+      burbuja.addEventListener('click', () => {
+        panel.classList.contains('abierto') ? cerrarPanel() : abrirPanel();
+      });
+      cerrar.addEventListener('click', cerrarPanel);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel.classList.contains('abierto')) cerrarPanel();
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const texto = input.value.trim();
+        if (!texto) return;
+        input.value = '';
+        responder(texto);
+      });
+      document.querySelectorAll('[data-robot-pregunta]').forEach(btn => {
+        btn.addEventListener('click', () => responder(btn.dataset.robotPregunta));
+      });
+    })();
   </script>
 
 </body>
